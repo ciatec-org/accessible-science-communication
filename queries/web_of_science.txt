@@ -1,0 +1,30 @@
+# Web of Science — 2026-07-01
+# Field: TS (Topic)
+
+TS=(
+  "Persons with Hearing Disabilities"
+  OR "Deaf Culture"
+  OR "Sign Language"
+  OR deaf
+  OR "deaf people"
+  OR "deaf community"
+  OR "deaf communities"
+  OR "deaf culture"
+  OR "sign language"
+  OR "sign language users"
+)
+AND
+TS=(
+  Communication
+  OR "Information Dissemination"
+  OR "Access to Information"
+  OR "Information Literacy"
+  OR "Information Sources"
+  OR "science communication"
+  OR "scientific communication"
+  OR "science dissemination"
+  OR "science outreach"
+  OR "public engagement with science"
+  OR "scientific literacy"
+  OR "scientific information"
+)

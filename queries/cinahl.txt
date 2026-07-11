@@ -1,0 +1,29 @@
+# CINAHL — 2026-07-01
+# CINAHL Headings (MH) + free-text
+
+(
+(MH "Persons with Hearing Impairments+")
+OR (MH "Sign Language+")
+OR deaf
+OR "deaf people"
+OR "deaf community"
+OR "deaf communities"
+OR "deaf culture"
+OR "sign language"
+OR "sign language users"
+)
+AND
+(
+(MH "Communication+")
+OR (MH "Information Dissemination")
+OR (MH "Information Literacy")
+OR communication
+OR "science communication"
+OR "scientific communication"
+OR "science dissemination"
+OR "science outreach"
+OR "public engagement with science"
+OR "scientific literacy"
+OR "scientific information"
+OR "access to information"
+)

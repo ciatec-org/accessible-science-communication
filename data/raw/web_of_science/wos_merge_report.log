@@ -1,0 +1,43 @@
+[2026-07-10 08:08:51] Início da conversão WoS -> RIS
+[2026-07-10 08:08:51] Pasta: D:\Ciatec\projects\PROJETO-SURDOS-REVISAO-DE-ESCOPO\scope-review-deaf-people\scope-review-deaf-people\data\web_of_science
+[2026-07-10 08:08:51] Arquivos .txt encontrados: 15
+[2026-07-10 08:08:51] Lido: 1-499savedrecs.txt -> 499 registros
+[2026-07-10 08:08:51] Lido: 1000-1499savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 1500-1999 savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 2000-2499 savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 2500-2999savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 3000-3499 savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 3500-3999savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 4000-4499 savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 4500-4999 savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 500-999savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 5000-5499savedrecs.txt -> 500 registros
+[2026-07-10 08:08:51] Lido: 5500-5999 savedrecs.txt -> 500 registros
+[2026-07-10 08:08:52] Lido: 6000-6499savedrecs.txt -> 500 registros
+[2026-07-10 08:08:52] Lido: 6500-6999 savedrecs.txt -> 500 registros
+[2026-07-10 08:08:52] Lido: 7000-7412 savedrecs.txt -> 413 registros
+[2026-07-10 08:08:52] Total lido: 7412
+[2026-07-10 08:08:52] --- Resumo da deduplicação ---
+[2026-07-10 08:08:52] Únicos mantidos: 7412
+[2026-07-10 08:08:52] Duplicados removidos: 0 (UT=0, DOI=0)
+[2026-07-10 08:08:52] Sem chave UT/DOI (mantidos): 0
+[2026-07-10 08:08:52] --- Saídas ---
+[2026-07-10 08:08:52] RIS gerado: wos_merged.ris (13.25 MB)
+[2026-07-10 08:08:52] Registros no RIS: 7412
+[2026-07-10 08:08:52] Arquivos processados:
+[2026-07-10 08:08:52]   - 1-499savedrecs.txt: 499
+[2026-07-10 08:08:52]   - 1000-1499savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 1500-1999 savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 2000-2499 savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 2500-2999savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 3000-3499 savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 3500-3999savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 4000-4499 savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 4500-4999 savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 500-999savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 5000-5499savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 5500-5999 savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 6000-6499savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 6500-6999 savedrecs.txt: 500
+[2026-07-10 08:08:52]   - 7000-7412 savedrecs.txt: 413
+[2026-07-10 08:08:52] Fim da conversão

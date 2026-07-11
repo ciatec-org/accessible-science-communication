@@ -1,0 +1,8 @@
+# OpenAlex — 2026-07-10 — 2000 most relevant records
+# Interface: API api.openalex.org (scripts/search_open_alex_api.py)
+
+(deaf OR "sign language" OR "deaf community" OR "deaf culture" OR "hard of hearing")
+AND
+("science communication" OR "scientific communication" OR "science dissemination"
+OR "scientific information" OR "access to information"
+OR "public engagement with science" OR "scientific literacy")

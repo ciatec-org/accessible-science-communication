@@ -1,0 +1,49 @@
+# LILACS / BVS — 2026-07-01
+# DeCS (mh:) + free-text EN / PT / ES
+# Same strategy used for complementary BVS search
+
+(
+mh:("Pessoas com Deficiência Auditiva")
+OR mh:("Cultura Surda")
+OR mh:("Língua de Sinais")
+OR deaf
+OR "deaf people"
+OR "deaf community"
+OR "deaf communities"
+OR "deaf culture"
+OR "sign language"
+OR "sign language users"
+OR surdo
+OR surda
+OR surdos
+OR surdas
+OR surdez
+OR Libras
+OR "língua de sinais"
+OR sordo
+OR sordera
+OR "lengua de señas"
+)
+AND
+(
+mh:Comunicação
+OR mh:"Disseminação da Informação"
+OR mh:"Acesso à Informação"
+OR mh:"Alfabetização em Informação"
+OR mh:"Fontes de Informação"
+OR "science communication"
+OR "scientific communication"
+OR "science dissemination"
+OR "science outreach"
+OR "public engagement with science"
+OR "scientific literacy"
+OR "scientific information"
+OR comunicação
+OR "comunicação científica"
+OR "divulgação científica"
+OR "acesso à informação"
+OR comunicación
+OR "comunicación científica"
+OR "divulgación científica"
+OR "acceso a la información"
+)

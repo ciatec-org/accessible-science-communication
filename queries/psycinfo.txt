@@ -1,0 +1,28 @@
+# PsycINFO — 2026-07-01
+# Descriptors (DE) + free-text
+
+(
+DE "Deaf"
+OR DE "Sign Language"
+OR deaf
+OR "deaf people"
+OR "deaf community"
+OR "deaf communities"
+OR "deaf culture"
+OR "sign language"
+OR "sign language users"
+)
+AND
+(
+DE "Communication"
+OR DE "Information Literacy"
+OR communication
+OR "science communication"
+OR "scientific communication"
+OR "science dissemination"
+OR "science outreach"
+OR "public engagement with science"
+OR "scientific literacy"
+OR "scientific information"
+OR "access to information"
+)

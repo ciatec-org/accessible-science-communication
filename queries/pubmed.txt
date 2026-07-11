@@ -1,0 +1,30 @@
+# PubMed — 2026-07-01 — 6048 records
+# MeSH + free-text [tiab]
+
+(
+  "Persons with Hearing Disabilities"[Mesh]
+  OR "Deaf Culture"[Mesh]
+  OR "Sign Language"[Mesh]
+  OR deaf[tiab]
+  OR "deaf people"[tiab]
+  OR "deaf community"[tiab]
+  OR "deaf communities"[tiab]
+  OR "deaf culture"[tiab]
+  OR "sign language"[tiab]
+  OR "sign language users"[tiab]
+)
+AND
+(
+  "Communication"[Mesh]
+  OR "Information Dissemination"[Mesh]
+  OR "Access to Information"[Mesh]
+  OR "Information Literacy"[Mesh]
+  OR "Information Sources"[Mesh]
+  OR "science communication"[tiab]
+  OR "scientific communication"[tiab]
+  OR "science dissemination"[tiab]
+  OR "science outreach"[tiab]
+  OR "public engagement with science"[tiab]
+  OR "scientific literacy"[tiab]
+  OR "scientific information"[tiab]
+)

@@ -1,0 +1,20 @@
+[2026-07-10 11:28:40] Início da busca OpenAlex (metadados amplos)
+[2026-07-10 11:28:40] Pasta: D:\Ciatec\projects\PROJETO-SURDOS-REVISAO-DE-ESCOPO\scope-review-deaf-people\scope-review-deaf-people\data\open_alex
+[2026-07-10 11:28:40] Query: (deaf OR "sign language" OR "deaf community" OR "deaf culture" OR "hard of hearing") AND ("science communication" OR "scientific communication" OR "science dissemination" OR "scientific information" OR "access to information" OR "public engagement with science" OR "scientific literacy")
+[2026-07-10 11:28:40] MAX_RESULTS: 2000
+[2026-07-10 11:28:40] Campos select: id,doi,ids,title,display_name,publication_year,publication_date,type,language,authorships,primary_location,best_oa_location,biblio,abstract_inverted_index,concepts,keywords,topics,open_access,cited_by_count,locations_count,referenced_works_count,related_works
+[2026-07-10 11:29:08] Total reportado pela API (meta.count): 12374
+[2026-07-10 11:29:08] Registros coletados: 2000
+[2026-07-10 11:29:08] Nota: API tem 12374 hits; exportando os 2000 primeiros (relevância OpenAlex).
+[2026-07-10 11:29:08] --- Cobertura de campos ---
+[2026-07-10 11:29:08] Com abstract: 1866/2000 (93.3%)
+[2026-07-10 11:29:08] Com DOI: 1655/2000 (82.8%)
+[2026-07-10 11:29:08] Com PMID: 417/2000 (20.9%)
+[2026-07-10 11:29:08] Com keywords/concepts: 1999/2000 (100.0%)
+[2026-07-10 11:29:08] Com autores: 1971/2000 (98.5%)
+[2026-07-10 11:29:08] --- Saídas ---
+[2026-07-10 11:29:08] CSV: openalex_results.csv
+[2026-07-10 11:29:08] RIS: openalex_results.ris (4.86 MB)  ← preferir no Rayyan
+[2026-07-10 11:29:08] JSON: openalex_results.json (39.68 MB)  ← backup completo da API
+[2026-07-10 11:29:08] Registros exportados: 2000
+[2026-07-10 11:29:08] Fim da busca

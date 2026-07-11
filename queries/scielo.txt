@@ -1,0 +1,66 @@
+# SciELO — 2026-07-01
+# Free-text EN / PT / ES
+
+(
+deaf
+OR "deaf people"
+OR "deaf person"
+OR "deaf community"
+OR "deaf communities"
+OR "deaf culture"
+OR "sign language"
+OR "sign language users"
+OR "deafness"
+OR "hearing disability"
+OR "hearing disabilities"
+OR surdo
+OR surda
+OR surdos
+OR surdas
+OR surdez
+OR "pessoa surda"
+OR "pessoas surdas"
+OR Libras
+OR "língua de sinais"
+OR "linguagem de sinais"
+OR sordo
+OR sorda
+OR sordos
+OR sordas
+OR sordera
+OR "persona sorda"
+OR "personas sordas"
+OR "lengua de señas"
+OR "lenguaje de señas"
+)
+AND
+(
+communication
+OR "science communication"
+OR "scientific communication"
+OR "science dissemination"
+OR "scientific dissemination"
+OR "science outreach"
+OR "public engagement with science"
+OR "scientific literacy"
+OR "scientific information"
+OR "access to information"
+OR "information dissemination"
+OR "information literacy"
+OR comunicação
+OR "comunicação científica"
+OR "divulgação científica"
+OR "disseminação científica"
+OR "alfabetização científica"
+OR "letramento científico"
+OR "informação científica"
+OR "acesso à informação"
+OR "disseminação da informação"
+OR comunicación
+OR "comunicación científica"
+OR "divulgación científica"
+OR "alfabetización científica"
+OR "información científica"
+OR "acceso a la información"
+OR "difusión de la información"
+)

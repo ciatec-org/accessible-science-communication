@@ -1,0 +1,30 @@
+# Embase — 2026-07-01
+# Emtree + free-text ti,ab,kw
+
+(
+  'persons with hearing disabilities'/exp
+  OR 'deaf culture'/exp
+  OR 'sign language'/exp
+  OR deaf:ti,ab,kw
+  OR "deaf people":ti,ab,kw
+  OR "deaf community":ti,ab,kw
+  OR "deaf communities":ti,ab,kw
+  OR "deaf culture":ti,ab,kw
+  OR "sign language":ti,ab,kw
+  OR "sign language users":ti,ab,kw
+)
+AND
+(
+  communication/exp
+  OR 'information dissemination'/exp
+  OR 'access to information'/exp
+  OR 'information literacy'/exp
+  OR 'information source'/exp
+  OR "science communication":ti,ab,kw
+  OR "scientific communication":ti,ab,kw
+  OR "science dissemination":ti,ab,kw
+  OR "science outreach":ti,ab,kw
+  OR "public engagement with science":ti,ab,kw
+  OR "scientific literacy":ti,ab,kw
+  OR "scientific information":ti,ab,kw
+)

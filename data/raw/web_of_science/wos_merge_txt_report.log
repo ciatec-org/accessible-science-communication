@@ -1,0 +1,24 @@
+[2026-07-10 08:10:23] Início da unificação dos .txt WoS (regeneração limpa)
+[2026-07-10 08:10:23] Arquivos de entrada: 15
+[2026-07-10 08:10:23] Lido: 1-499savedrecs.txt -> 499 registros
+[2026-07-10 08:10:23] Lido: 1000-1499savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 1500-1999 savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 2000-2499 savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 2500-2999savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 3000-3499 savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 3500-3999savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 4000-4499 savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 4500-4999 savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 500-999savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 5000-5499savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 5500-5999 savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 6000-6499savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 6500-6999 savedrecs.txt -> 500 registros
+[2026-07-10 08:10:23] Lido: 7000-7412 savedrecs.txt -> 413 registros
+[2026-07-10 08:10:24] --- Resumo ---
+[2026-07-10 08:10:24] Total lido: 7412
+[2026-07-10 08:10:24] Únicos mantidos: 7412
+[2026-07-10 08:10:24] Duplicados removidos: 0
+[2026-07-10 08:10:24] Sem chave UT/DOI: 0
+[2026-07-10 08:10:24] Saída: wos_all.txt (41.78 MB)
+[2026-07-10 08:10:24] Fim da unificação

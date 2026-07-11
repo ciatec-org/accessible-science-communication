@@ -1,0 +1,24 @@
+# LISTA — 2026-07-01
+# Free-text
+
+(
+deaf
+OR "deaf people"
+OR "deaf person"
+OR "deaf community"
+OR "deaf communities"
+OR "deaf culture"
+OR "sign language"
+OR "sign language users"
+)
+AND
+(
+"science communication"
+OR "scientific communication"
+OR "science dissemination"
+OR "science outreach"
+OR "public engagement with science"
+OR "scientific literacy"
+OR "scientific information"
+OR "access to information"
+)

@@ -1,0 +1,15 @@
+[2026-07-10 08:14:01] Início da conversão Embase XML -> RIS
+[2026-07-10 08:14:01] Pasta: D:\Ciatec\projects\PROJETO-SURDOS-REVISAO-DE-ESCOPO\scope-review-deaf-people\scope-review-deaf-people\data\embase
+[2026-07-10 08:14:01] Arquivos .xml encontrados: 1
+[2026-07-10 08:14:02] Lido: embase_records_260710.xml -> 8979 registros
+[2026-07-10 08:14:02] Total lido: 8979
+[2026-07-10 08:14:02] --- Resumo da deduplicação ---
+[2026-07-10 08:14:02] Únicos mantidos: 8979
+[2026-07-10 08:14:02] Duplicados removidos: 0 (PUI=0, DOI=0)
+[2026-07-10 08:14:02] Sem chave PUI/DOI (mantidos): 0
+[2026-07-10 08:14:02] --- Saídas ---
+[2026-07-10 08:14:02] RIS gerado: embase_merged.ris (17.39 MB)
+[2026-07-10 08:14:02] Registros no RIS: 8979
+[2026-07-10 08:14:02] Arquivos processados:
+[2026-07-10 08:14:02]   - embase_records_260710.xml: 8979
+[2026-07-10 08:14:02] Fim da conversão

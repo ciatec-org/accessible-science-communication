@@ -1,0 +1,5 @@
+# Google Scholar — 2026-07-10 — 100 records
+# Interface: Publish or Perish 8.19 (Harzing.com)
+# Limited by automated traffic restrictions
+
+("deaf" OR "sign language") AND ("science communication" OR "scientific communication" OR "science dissemination" OR "scientific information" OR "access to information")
