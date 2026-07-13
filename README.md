@@ -30,10 +30,4 @@ cp .env.example .env   # fill API keys / emails if needed
 
 ## Scripts
 
-| Script | Purpose |
-|---|---|
-| `scripts/search_open_alex_api.py` | OpenAlex API search → RIS/CSV/JSON |
-| `scripts/embase_xml_to_ris.py` | Embase XML → RIS |
-| `scripts/eric_merge_nbib.py` | Merge ERIC NBIB batches |
-| `scripts/wos_to_ris.py` | Web of Science TXT → RIS |
-| `scripts/organize_for_rayyan.py` | Legacy one-shot organizer (already applied) |
+alteração do texto do readme
