@@ -3,8 +3,8 @@
 OpenAlex Search - Scoping Review
 Accessible Science Communication for Deaf People
 
-Busca via API do OpenAlex (urllib, sem dependências) e exporta CSV + RIS
-com o máximo de metadados úteis para comparação no Rayyan.
+Search via the OpenAlex API (urllib, no third-party dependencies) and export
+CSV + RIS with rich metadata for Rayyan screening.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-# ─── CONFIGURAÇÃO ────────────────────────────────────────────────────────────
+# ─── CONFIGURATION ───────────────────────────────────────────────────────────
 
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent
@@ -49,7 +49,7 @@ OUTPUT_LOG = DIR / "openalex_search_report.log"
 
 BASE_URL = "https://api.openalex.org/works"
 
-# ─── QUERY (booleana nativa do OpenAlex) ─────────────────────────────────────
+# ─── QUERY (OpenAlex native Boolean) ─────────────────────────────────────────
 
 POPULATION = (
     'deaf OR "sign language" OR "deaf community" OR "deaf culture" '
@@ -65,7 +65,7 @@ CONCEPT = (
 
 SEARCH_QUERY = f"({POPULATION}) AND ({CONCEPT})"
 
-# Campos amplos para triagem / deduplicação no Rayyan
+# Broad fields for screening / deduplication in Rayyan
 SELECT_FIELDS = ",".join(
     [
         "id",
@@ -161,7 +161,7 @@ def search_openalex(query: str, per_page: int = 200, max_results: int = 2000) ->
             body = e.read().decode("utf-8", errors="replace")[:500]
             raise RuntimeError(f"HTTP {e.code}: {body}") from e
         except Exception as e:
-            raise RuntimeError(f"Falha na requisição: {e}") from e
+            raise RuntimeError(f"Request failed: {e}") from e
 
         meta = data.get("meta") or {}
         if not total_count:
@@ -172,7 +172,7 @@ def search_openalex(query: str, per_page: int = 200, max_results: int = 2000) ->
             break
 
         results.extend(items)
-        print(f"  [{ts()}] Coletados: {len(results)} / {max_results}")
+        print(f"  [{ts()}] Collected: {len(results)} / {max_results}")
         cursor = meta.get("next_cursor")
         if not cursor:
             break
@@ -457,36 +457,36 @@ def coverage_stats(records: list, logger: Logger) -> None:
     has_pmid = sum(1 for r in records if extract_ids(r)["pmid"])
     has_kw = sum(1 for r in records if extract_keywords(r))
     has_au = sum(1 for r in records if extract_authors(r.get("authorships") or []))
-    logger.log("--- Cobertura de campos ---")
-    logger.log(f"Com abstract: {has_ab}/{len(records)} ({100*has_ab/n:.1f}%)")
-    logger.log(f"Com DOI: {has_doi}/{len(records)} ({100*has_doi/n:.1f}%)")
-    logger.log(f"Com PMID: {has_pmid}/{len(records)} ({100*has_pmid/n:.1f}%)")
-    logger.log(f"Com keywords/concepts: {has_kw}/{len(records)} ({100*has_kw/n:.1f}%)")
-    logger.log(f"Com autores: {has_au}/{len(records)} ({100*has_au/n:.1f}%)")
+    logger.log("--- Field coverage ---")
+    logger.log(f"With abstract: {has_ab}/{len(records)} ({100*has_ab/n:.1f}%)")
+    logger.log(f"With DOI: {has_doi}/{len(records)} ({100*has_doi/n:.1f}%)")
+    logger.log(f"With PMID: {has_pmid}/{len(records)} ({100*has_pmid/n:.1f}%)")
+    logger.log(f"With keywords/concepts: {has_kw}/{len(records)} ({100*has_kw/n:.1f}%)")
+    logger.log(f"With authors: {has_au}/{len(records)} ({100*has_au/n:.1f}%)")
 
 
 def main() -> None:
     logger = Logger(OUTPUT_LOG)
-    logger.log("Início da busca OpenAlex (metadados amplos)")
-    logger.log(f"Pasta: {DIR}")
+    logger.log("Starting OpenAlex search (rich metadata)")
+    logger.log(f"Folder: {DIR}")
     logger.log(f"Query: {SEARCH_QUERY}")
     logger.log(f"MAX_RESULTS: {MAX_RESULTS}")
-    logger.log(f"Campos select: {SELECT_FIELDS}")
+    logger.log(f"Select fields: {SELECT_FIELDS}")
 
     try:
         records, total_count = search_openalex(
             SEARCH_QUERY, per_page=200, max_results=MAX_RESULTS
         )
     except Exception as e:
-        logger.log(f"ERRO: {e}")
+        logger.log(f"ERROR: {e}")
         logger.flush()
         raise SystemExit(1)
 
-    logger.log(f"Total reportado pela API (meta.count): {total_count}")
-    logger.log(f"Registros coletados: {len(records)}")
+    logger.log(f"Total reported by API (meta.count): {total_count}")
+    logger.log(f"Records collected: {len(records)}")
     if total_count > len(records):
         logger.log(
-            f"Nota: API tem {total_count} hits; exportando os {len(records)} primeiros (relevância OpenAlex)."
+            f"Note: API has {total_count} hits; exporting the top {len(records)} (OpenAlex relevance)."
         )
 
     coverage_stats(records, logger)
@@ -500,14 +500,14 @@ def main() -> None:
     ris_mb = OUTPUT_RIS.stat().st_size / (1024 * 1024)
     json_mb = OUTPUT_JSON.stat().st_size / (1024 * 1024)
 
-    logger.log("--- Saídas ---")
+    logger.log("--- Outputs ---")
     logger.log(f"CSV: {OUTPUT_CSV.name}")
-    logger.log(f"RIS: {OUTPUT_RIS.name} ({ris_mb:.2f} MB)  ← preferir no Rayyan")
-    logger.log(f"JSON: {OUTPUT_JSON.name} ({json_mb:.2f} MB)  ← backup completo da API")
-    logger.log(f"Registros exportados: {len(records)}")
-    logger.log("Fim da busca")
+    logger.log(f"RIS: {OUTPUT_RIS.name} ({ris_mb:.2f} MB)  ← preferred for Rayyan")
+    logger.log(f"JSON: {OUTPUT_JSON.name} ({json_mb:.2f} MB)  ← full API backup")
+    logger.log(f"Records exported: {len(records)}")
+    logger.log("Search finished")
     logger.flush()
-    print(f"Log salvo em: {OUTPUT_LOG}")
+    print(f"Log saved to: {OUTPUT_LOG}")
 
 
 if __name__ == "__main__":

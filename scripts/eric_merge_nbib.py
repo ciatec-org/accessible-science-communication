@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""Unifica exports ERIC (.nbib) em um único arquivo, com deduplicação por OID."""
+"""Merge ERIC exports (.nbib) and produce Rayyan-ready RIS.
+
+ERIC .nbib is not PubMed/MEDLINE (no PMID-); Rayyan expects RIS.
+Outputs:
+  - data/raw/eric/eric_all.nbib  (merged intermediate file)
+  - data/normalized/eric.ris     (Rayyan import)
+"""
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -10,8 +17,27 @@ SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent
 DIR = ROOT / "data" / "raw" / "eric"
 READY = ROOT / "data" / "normalized"
-OUT_NBIB = READY / "eric.nbib"
+OUT_NBIB = DIR / "eric_all.nbib"
+OUT_RIS = READY / "eric.ris"
 OUT_LOG = DIR / "eric_merge_report.log"
+
+SKIP_NBIB = {OUT_NBIB.name}
+
+PT_TO_TY = (
+    ("Journal Articles", "JOUR"),
+    ("Books", "BOOK"),
+    ("Dissertations/Theses", "THES"),
+    ("Speeches/Meeting Papers", "CONF"),
+    ("Collected Works - Proceedings", "CONF"),
+    ("Collected Works", "BOOK"),
+    ("Guides", "GEN"),
+    ("Tests/Questionnaires", "GEN"),
+    ("Information Analyses", "JOUR"),
+    ("Opinion Papers", "JOUR"),
+    ("Reports", "RPRT"),
+    ("ERIC Publications", "GEN"),
+    ("Reference Materials", "GEN"),
+)
 
 
 def ts() -> str:
@@ -33,7 +59,7 @@ class Logger:
 
 
 def split_nbib_records(text: str) -> list[str]:
-    """Divide .nbib ERIC em registros (começam com OWN -)."""
+    """Split ERIC .nbib into records (each starts with OWN -)."""
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
     records: list[list[str]] = []
     current: list[str] = []
@@ -44,13 +70,11 @@ def split_nbib_records(text: str) -> list[str]:
                 records.append(current)
             current = [line]
         else:
-            if current is not None:
-                current.append(line)
+            current.append(line)
 
     if current and any(l.strip() for l in current):
         records.append(current)
 
-    # normalizar: remover linhas vazias no final
     out: list[str] = []
     for rec in records:
         while rec and not rec[-1].strip():
@@ -79,7 +103,6 @@ def dedup_key(record: str) -> tuple[str, str] | None:
     for aid in aids:
         aid_l = aid.lower()
         if "10." in aid_l:
-            # extrair DOI se presente
             idx = aid_l.find("10.")
             doi = aid[idx:].split()[0].rstrip(".)")
             return ("DOI", doi.lower())
@@ -90,20 +113,139 @@ def dedup_key(record: str) -> tuple[str, str] | None:
     return None
 
 
+def parse_fields(record: str) -> list[tuple[str, str]]:
+    fields: list[tuple[str, str]] = []
+    tag_re = re.compile(r"^([A-Z]{1,4})\s*-\s?(.*)$")
+    for line in record.splitlines():
+        if not line.strip():
+            continue
+        if line.startswith("      ") and fields:
+            tag, prev = fields[-1]
+            fields[-1] = (tag, f"{prev} {line.strip()}")
+            continue
+        m = tag_re.match(line)
+        if not m:
+            continue
+        fields.append((m.group(1), m.group(2).strip()))
+    return fields
+
+
+def infer_ty(pts: list[str]) -> str:
+    for pt in pts:
+        for prefix, ty in PT_TO_TY:
+            if pt.startswith(prefix) or pt == prefix:
+                return ty
+    return "GEN"
+
+
+def year_from_dp(dp: str) -> str:
+    m = re.search(r"(19|20)\d{2}", dp)
+    return m.group(0) if m else ""
+
+
+def pages_to_sp_ep(pg: str) -> tuple[str, str]:
+    pg = pg.strip()
+    if not pg:
+        return "", ""
+    m = re.match(r"^(\d+)\s*-\s*(\d+)$", pg)
+    if m:
+        return m.group(1), m.group(2)
+    return pg, ""
+
+
+def doi_from_aid(aid: str) -> str | None:
+    aid_l = aid.lower()
+    if "10." in aid_l:
+        idx = aid_l.find("10.")
+        doi = aid[idx:].split()[0].rstrip(".)],")
+        if doi.startswith("10."):
+            return doi
+    return None
+
+
+def record_to_ris(record: str) -> str:
+    fields = parse_fields(record)
+    by_tag: dict[str, list[str]] = {}
+    for tag, val in fields:
+        by_tag.setdefault(tag, []).append(val)
+
+    lines: list[str] = [f"TY  - {infer_ty(by_tag.get('PT', []))}"]
+
+    for au in by_tag.get("AU", []):
+        if au:
+            lines.append(f"AU  - {au}")
+    for ti in by_tag.get("TI", []):
+        lines.append(f"TI  - {ti}")
+    for jt in by_tag.get("JT", []):
+        lines.append(f"T2  - {jt}")
+        lines.append(f"JO  - {jt}")
+    for ab in by_tag.get("AB", []):
+        lines.append(f"AB  - {ab}")
+    for ot in by_tag.get("OT", []):
+        lines.append(f"KW  - {ot}")
+    for dp in by_tag.get("DP", []):
+        year = year_from_dp(dp)
+        if year:
+            lines.append(f"PY  - {year}")
+            lines.append(f"Y1  - {year}")
+        lines.append(f"DA  - {dp}")
+    for vi in by_tag.get("VI", []):
+        lines.append(f"VL  - {vi}")
+    for ip in by_tag.get("IP", []):
+        lines.append(f"IS  - {ip}")
+    for pg in by_tag.get("PG", []):
+        sp, ep = pages_to_sp_ep(pg)
+        if sp:
+            lines.append(f"SP  - {sp}")
+        if ep:
+            lines.append(f"EP  - {ep}")
+
+    dois: list[str] = []
+    urls: list[str] = []
+    for aid in by_tag.get("AID", []):
+        doi = doi_from_aid(aid)
+        if doi:
+            dois.append(doi)
+        elif aid.startswith("http"):
+            urls.append(aid)
+    for doi in dict.fromkeys(dois):
+        lines.append(f"DO  - {doi}")
+    for lid in by_tag.get("LID", []):
+        if lid.startswith("http"):
+            urls.append(lid)
+    for url in dict.fromkeys(urls):
+        lines.append(f"UR  - {url}")
+
+    for issn in by_tag.get("ISSN", []):
+        sn = re.sub(r"^(E?ISSN)-", "", issn, flags=re.I).strip()
+        if sn:
+            lines.append(f"SN  - {sn}")
+    for isbn in by_tag.get("ISBN", []):
+        lines.append(f"SN  - {isbn}")
+    for la in by_tag.get("LA", []):
+        lines.append(f"LA  - {la}")
+    for oid in by_tag.get("OID", []):
+        lines.append(f"ID  - {oid}")
+        lines.append(f"AN  - ERIC:{oid}")
+
+    lines.append("DB  - ERIC")
+    lines.append("ER  -")
+    return "\n".join(lines)
+
+
 def main() -> None:
     logger = Logger(OUT_LOG)
-    logger.log("Início da unificação ERIC (.nbib)")
-    logger.log(f"Pasta: {DIR}")
+    logger.log("Starting ERIC → RIS merge")
+    logger.log(f"Folder: {DIR}")
+    READY.mkdir(parents=True, exist_ok=True)
 
-    files = sorted(
-        p for p in DIR.glob("*.nbib") if p.name != OUT_NBIB.name
-    )
+    files = sorted(p for p in DIR.glob("*.nbib") if p.name not in SKIP_NBIB)
     if not files:
-        logger.log("ERRO: nenhum arquivo .nbib encontrado.")
+        logger.log("ERROR: no .nbib files found.")
         logger.flush()
         raise SystemExit(1)
 
-    logger.log(f"Arquivos .nbib encontrados: {len(files)}")
+    logger.log(f".nbib files found: {len(files)}")
 
     all_recs: list[tuple[str, str]] = []
     per_file: list[tuple[str, int]] = []
@@ -112,12 +254,12 @@ def main() -> None:
         text = path.read_text(encoding="utf-8-sig", errors="replace")
         recs = split_nbib_records(text)
         per_file.append((path.name, len(recs)))
-        logger.log(f"Lido: {path.name} -> {len(recs)} registros")
+        logger.log(f"Read: {path.name} -> {len(recs)} records")
         for rec in recs:
             all_recs.append((path.name, rec))
 
     total = len(all_recs)
-    logger.log(f"Total lido: {total}")
+    logger.log(f"Total read: {total}")
 
     seen: set[str] = set()
     unique: list[str] = []
@@ -129,7 +271,7 @@ def main() -> None:
             no_key += 1
             unique.append(rec)
             ti = (field_values(rec, "TI") or [""])[0][:80]
-            logger.log(f"AVISO: sem OID/DOI/TI — mantido (fonte={source}, TI={ti})")
+            logger.log(f"WARNING: no OID/DOI/TI — kept (source={source}, TI={ti})")
             continue
         kind, value = key
         composite = f"{kind}:{value}"
@@ -145,28 +287,38 @@ def main() -> None:
         unique.append(rec)
 
     removed = dup_oid + dup_doi + dup_ti
-    logger.log("--- Resumo da deduplicação ---")
-    logger.log(f"Únicos mantidos: {len(unique)}")
+    logger.log("--- Deduplication summary ---")
+    logger.log(f"Unique kept: {len(unique)}")
     logger.log(
-        f"Duplicados removidos: {removed} (OID={dup_oid}, DOI={dup_doi}, TI+DP={dup_ti})"
+        f"Duplicates removed: {removed} (OID={dup_oid}, DOI={dup_doi}, TI+DP={dup_ti})"
     )
-    logger.log(f"Sem chave (mantidos): {no_key}")
+    logger.log(f"No key (kept): {no_key}")
 
     OUT_NBIB.write_text("\n".join(unique) + "\n", encoding="utf-8")
-    size_mb = OUT_NBIB.stat().st_size / (1024 * 1024)
+    ris_blocks = [record_to_ris(r) for r in unique]
+    OUT_RIS.write_text("\n\n".join(ris_blocks) + "\n", encoding="utf-8", newline="\r\n")
 
-    logger.log("--- Saídas ---")
-    logger.log(f"NBIB gerado: {OUT_NBIB.name} ({size_mb:.2f} MB)")
-    logger.log(f"Registros no NBIB: {len(unique)}")
-    logger.log("Arquivos processados:")
+    # remove legacy NBIB under normalized/, if present
+    legacy = READY / "eric.nbib"
+    if legacy.is_file():
+        legacy.unlink()
+        logger.log(f"Removed legacy file: {legacy}")
+
+    logger.log("--- Outputs ---")
+    logger.log(
+        f"Intermediate NBIB: {OUT_NBIB.relative_to(ROOT)} "
+        f"({OUT_NBIB.stat().st_size / (1024 * 1024):.2f} MB)"
+    )
+    logger.log(
+        f"Rayyan RIS: {OUT_RIS.relative_to(ROOT)} "
+        f"({OUT_RIS.stat().st_size / (1024 * 1024):.2f} MB, {len(ris_blocks)} records)"
+    )
+    logger.log("Files processed:")
     for name, count in per_file:
         logger.log(f"  - {name}: {count}")
-    logger.log(
-        "Nota: .nbib já é aceito pelo Rayyan — conversão para RIS não é necessária."
-    )
-    logger.log("Fim da unificação")
+    logger.log("Merge finished")
     logger.flush()
-    print(f"Log salvo em: {OUT_LOG}")
+    print(f"Log saved to: {OUT_LOG}")
 
 
 if __name__ == "__main__":

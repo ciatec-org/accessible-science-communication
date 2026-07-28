@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Converte exports tagged da Web of Science (.txt) em um único RIS, com deduplicação."""
+"""Convert Web of Science tagged exports (.txt) into a single RIS file, with deduplication."""
 
 from __future__ import annotations
 
@@ -23,13 +23,13 @@ PT_TO_TY = {
     "A": "GEN",
 }
 
-# Tags em que cada linha indentada é um novo valor (não continuação do texto)
+# Tags where each indented line is a new value (not a text continuation)
 MULTI_VALUE_TAGS = {
     "AU", "AF", "BA", "BF", "CA", "GP",
     "CR", "C1", "C3", "EM", "RI", "OI", "OI", "NR",
 }
 
-# Tag WoS: 2 chars (letra + alfanumérico) + espaço + valor
+# WoS tag: 2 chars (letter + alphanumeric) + space + value
 TAG_RE = re.compile(r"^([A-Z][A-Z0-9]) (.*)$")
 
 
@@ -52,7 +52,7 @@ class Logger:
 
 
 def parse_wos_file(path: Path) -> list[dict[str, list[str]]]:
-    """Parseia arquivo tagged WoS; cada registro é dict tag -> lista de valores."""
+    """Parse a WoS tagged file; each record is a dict of tag -> list of values."""
     records: list[dict[str, list[str]]] = []
     current: dict[str, list[str]] | None = None
     current_tag: str | None = None
@@ -82,7 +82,7 @@ def parse_wos_file(path: Path) -> list[dict[str, list[str]]]:
                     current.setdefault(tag, []).append(value)
                 continue
 
-            # Continuação / valor adicional (linhas indentadas)
+            # Continuation / additional value (indented lines)
             if current is not None and current_tag is not None and line.startswith("  "):
                 cont = line.strip()
                 if not cont:
@@ -108,7 +108,7 @@ def field_join(rec: dict[str, list[str]], tag: str, sep: str = " ") -> str:
 
 
 def dedup_key(rec: dict[str, list[str]]) -> tuple[str, str] | None:
-    """Retorna (tipo, chave) ou None se não houver UT nem DOI."""
+    """Return (kind, key) or None if there is neither UT nor DOI."""
     ut = field_first(rec, "UT").strip()
     if ut:
         return ("UT", ut.upper())
@@ -172,16 +172,16 @@ def to_ris(rec: dict[str, list[str]]) -> str:
 
 def main() -> None:
     logger = Logger(OUT_LOG)
-    logger.log("Início da conversão WoS -> RIS")
-    logger.log(f"Pasta: {DIR}")
+    logger.log("Starting WoS -> RIS conversion")
+    logger.log(f"Folder: {DIR}")
 
     txt_files = sorted(DIR.glob("*.txt"))
     if not txt_files:
-        logger.log("ERRO: nenhum arquivo .txt encontrado.")
+        logger.log("ERROR: no .txt files found.")
         logger.flush()
         raise SystemExit(1)
 
-    logger.log(f"Arquivos .txt encontrados: {len(txt_files)}")
+    logger.log(f".txt files found: {len(txt_files)}")
 
     all_records: list[tuple[str, dict[str, list[str]]]] = []
     per_file: list[tuple[str, int]] = []
@@ -189,12 +189,12 @@ def main() -> None:
     for path in txt_files:
         recs = parse_wos_file(path)
         per_file.append((path.name, len(recs)))
-        logger.log(f"Lido: {path.name} -> {len(recs)} registros")
+        logger.log(f"Read: {path.name} -> {len(recs)} records")
         for rec in recs:
             all_records.append((path.name, rec))
 
     total_read = len(all_records)
-    logger.log(f"Total lido: {total_read}")
+    logger.log(f"Total read: {total_read}")
 
     seen: set[str] = set()
     unique: list[dict[str, list[str]]] = []
@@ -208,7 +208,7 @@ def main() -> None:
             no_key += 1
             unique.append(rec)
             logger.log(
-                f"AVISO: sem UT/DOI — mantido (fonte={source}, TI={field_join(rec, 'TI')[:80]})"
+                f"WARNING: no UT/DOI — kept (source={source}, TI={field_join(rec, 'TI')[:80]})"
             )
             continue
 
@@ -224,24 +224,24 @@ def main() -> None:
         unique.append(rec)
 
     removed = dup_ut + dup_doi
-    logger.log("--- Resumo da deduplicação ---")
-    logger.log(f"Únicos mantidos: {len(unique)}")
-    logger.log(f"Duplicados removidos: {removed} (UT={dup_ut}, DOI={dup_doi})")
-    logger.log(f"Sem chave UT/DOI (mantidos): {no_key}")
+    logger.log("--- Deduplication summary ---")
+    logger.log(f"Unique kept: {len(unique)}")
+    logger.log(f"Duplicates removed: {removed} (UT={dup_ut}, DOI={dup_doi})")
+    logger.log(f"No UT/DOI key (kept): {no_key}")
 
     ris_blocks = [to_ris(rec) for rec in unique]
     OUT_RIS.write_text("\n\n".join(ris_blocks) + "\n", encoding="utf-8")
     size_mb = OUT_RIS.stat().st_size / (1024 * 1024)
 
-    logger.log("--- Saídas ---")
-    logger.log(f"RIS gerado: {OUT_RIS.name} ({size_mb:.2f} MB)")
-    logger.log(f"Registros no RIS: {len(unique)}")
-    logger.log("Arquivos processados:")
+    logger.log("--- Outputs ---")
+    logger.log(f"RIS written: {OUT_RIS.name} ({size_mb:.2f} MB)")
+    logger.log(f"Records in RIS: {len(unique)}")
+    logger.log("Files processed:")
     for name, count in per_file:
         logger.log(f"  - {name}: {count}")
-    logger.log("Fim da conversão")
+    logger.log("Conversion finished")
     logger.flush()
-    print(f"Log salvo em: {OUT_LOG}")
+    print(f"Log saved to: {OUT_LOG}")
 
 
 if __name__ == "__main__":

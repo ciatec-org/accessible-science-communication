@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Reorganiza data/ em (legado — já aplicado na estrutura atual do repo):
-  data/raw/          — exports originais por fonte
-  data/normalized/   — um arquivo Rayyan-ready por fonte
-  scripts/           — scripts de conversão/busca
+Reorganise data/ into (legacy — already applied in the current repo layout):
+  data/raw/          — original exports per source
+  data/normalized/   — one Rayyan-ready file per source
+  scripts/           — conversion/search scripts
 
-Formatos aceitos pelo Rayyan: RIS, BibTeX, EndNote, CSV, PubMed/MEDLINE (.nbib).
-Preferimos RIS (ou .nbib para ERIC/PubMed).
+Formats accepted by Rayyan: RIS, BibTeX, EndNote, CSV, PubMed/MEDLINE (.nbib).
+We prefer RIS (or .nbib for ERIC/PubMed).
 """
 
 from __future__ import annotations
@@ -25,13 +25,13 @@ SOURCE = DATA / "raw"
 READY = DATA / "normalized"
 SCRIPTS_DIR = ROOT / "scripts"
 
-# Pastas atuais de fonte (antes da reorganização)
+# Current source folders (before reorganisation)
 SOURCE_DIRS = [
     "bvs",
     "cinahl",
     "embase",
     "eric",
-    "google_schollar",  # typo histórico; destino: google_scholar
+    "google_schollar",  # historical typo; destination: google_scholar
     "lilacs",
     "lista",
     "open_alex",
@@ -48,6 +48,7 @@ SCRIPT_FILES = [
     "eric/eric_merge_nbib.py",
     "open_alex/search_open_alex_api.py",
     "web_of_science/wos_to_ris.py",
+    "psycnet/psycnet_merge_ris.py",
 ]
 
 
@@ -66,7 +67,7 @@ def ensure_dirs() -> None:
 
 
 def move_sources() -> None:
-    """Move pastas de fonte para source/, corrigindo google_schollar -> google_scholar."""
+    """Move source folders into source/, fixing google_schollar -> google_scholar."""
     for name in SOURCE_DIRS:
         src = DATA / name
         if not src.is_dir():
@@ -74,44 +75,44 @@ def move_sources() -> None:
         dest_name = "google_scholar" if name == "google_schollar" else name
         dest = SOURCE / dest_name
         if dest.exists():
-            log(f"Já existe: {dest.relative_to(DATA)} — pulando move")
+            log(f"Already exists: {dest.relative_to(DATA)} — skipping move")
             continue
-        log(f"Movendo {name}/ -> source/{dest_name}/")
+        log(f"Moving {name}/ -> source/{dest_name}/")
         shutil.move(str(src), str(dest))
 
 
 def move_scripts() -> None:
     for rel in SCRIPT_FILES:
         src = DATA / rel
-        # após move_sources, scripts estão em source/
+        # after move_sources, scripts live under source/
         alt = SOURCE / rel
         path = src if src.is_file() else alt
         if not path.is_file():
-            log(f"Script não encontrado: {rel}")
+            log(f"Script not found: {rel}")
             continue
         dest = SCRIPTS_DIR / path.name
         if dest.exists():
-            log(f"Script já em scripts/: {path.name}")
-            # remove cópia residual na pasta de fonte
+            log(f"Script already in scripts/: {path.name}")
+            # remove leftover copy in the source folder
             if path.resolve() != dest.resolve():
                 path.unlink()
             continue
-        log(f"Movendo script {path} -> scripts/{path.name}")
+        log(f"Moving script {path} -> scripts/{path.name}")
         shutil.move(str(path), str(dest))
 
 
 def copy_file(src: Path, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size == src.stat().st_size:
-        log(f"  OK (já existe): {dest.name}")
+        log(f"  OK (already exists): {dest.name}")
         return
     shutil.copy2(src, dest)
-    log(f"  Copiado: {src.name} -> ready_for_analysis/{dest.name}")
+    log(f"  Copied: {src.name} -> ready_for_analysis/{dest.name}")
 
 
 def split_ris_records(text: str) -> list[str]:
     text = text.replace("\r\n", "\n").replace("\r", "\n")
-    # remove header de provedor (linhas antes do primeiro TY)
+    # strip provider header (lines before the first TY)
     idx = text.find("TY  -")
     if idx == -1:
         idx = text.find("TY -")
@@ -129,7 +130,7 @@ def ris_id(block: str) -> str | None:
             return "an:" + line.split("-", 1)[1].strip().lower()
         if line.startswith("DO  -") or line.startswith("DO -"):
             return "doi:" + line.split("-", 1)[1].strip().lower()
-    # fallback: título
+    # fallback: title
     for line in block.splitlines():
         if line.startswith("T1  -") or line.startswith("TI  -") or line.startswith("T1 -") or line.startswith("TI -"):
             return "ti:" + line.split("-", 1)[1].strip().lower()
@@ -230,7 +231,7 @@ def ebsco_xml_to_ris(xml_path: Path, out: Path, db_label: str) -> int:
 
 
 def pop_csv_to_ris(csv_path: Path, out: Path) -> int:
-    """Converte CSV do Publish or Perish para RIS."""
+    """Convert Publish or Perish CSV to RIS."""
     records: list[str] = []
     seen: set[str] = set()
     with csv_path.open(encoding="utf-8-sig", newline="") as fh:
@@ -298,14 +299,13 @@ def pop_csv_to_ris(csv_path: Path, out: Path) -> int:
 
 
 def build_ready_files() -> None:
-    log("Gerando arquivos em ready_for_analysis/")
+    log("Generating files in ready_for_analysis/")
 
-    # --- cópias diretas (já Rayyan-ready) ---
+    # --- direct copies (already Rayyan-ready) ---
     direct = [
         (SOURCE / "bvs" / "bvs-260710.ris", READY / "bvs.ris"),
         (SOURCE / "cinahl" / "4ffdb54f-3898-4ccc-ae38-3906b4957b51.ris", READY / "cinahl.ris"),
         (SOURCE / "embase" / "embase_merged.ris", READY / "embase.ris"),
-        (SOURCE / "eric" / "eric_all.nbib", READY / "eric.nbib"),
         (SOURCE / "lilacs" / "lilacs_260710.ris", READY / "lilacs.ris"),
         (SOURCE / "open_alex" / "openalex_results.ris", READY / "open_alex.ris"),
         (SOURCE / "scielo" / "scielo-260710.ris", READY / "scielo.ris"),
@@ -320,40 +320,33 @@ def build_ready_files() -> None:
         if src.is_file():
             copy_file(src, dest)
         else:
-            log(f"  AVISO: não encontrado {src}")
+            log(f"  WARNING: not found {src}")
 
-    # --- PsycNET: merge + dedup ---
-    psyc_dir = SOURCE / "psycnet"
-    if psyc_dir.is_dir():
-        files = sorted(psyc_dir.glob("*.ris"))
-        # preferir lotes sem sobreposição óbvia: excluir 1001-1100 se 1001-2000 existir
-        files = [f for f in files if f.name != "1001-1100-PsycNET_Export.ris"]
-        out = READY / "psycnet.ris"
-        total, unique = merge_ris_files(files, out)
-        log(f"  PsycNET: {total} lidos -> {unique} únicos -> {out.name}")
+    # --- PsycNET / ERIC: dedicated scripts (Rayyan clean-up included) ---
+    log("  PsycNET/ERIC: run scripts/psycnet_merge_ris.py and scripts/eric_merge_nbib.py")
 
     # --- SocINDEX / LISTA: EBSCO XML -> RIS ---
     soc = list((SOURCE / "socindex").glob("*.xml"))
     if soc:
         n = ebsco_xml_to_ris(soc[0], READY / "socindex.ris", "SocINDEX")
-        log(f"  SocINDEX: {n} registros -> socindex.ris")
+        log(f"  SocINDEX: {n} records -> socindex.ris")
 
     lista = list((SOURCE / "lista").glob("*.xml"))
     if lista:
         n = ebsco_xml_to_ris(lista[0], READY / "lista.ris", "LISTA")
-        log(f"  LISTA: {n} registros -> lista.ris")
+        log(f"  LISTA: {n} records -> lista.ris")
 
-    # --- Google Scholar: PoP CSV -> RIS (usar o maior arquivo) ---
+    # --- Google Scholar: PoP CSV -> RIS (use the largest file) ---
     gs = SOURCE / "google_scholar"
     if gs.is_dir():
         csvs = sorted(gs.glob("*.csv"), key=lambda p: p.stat().st_size, reverse=True)
         if csvs:
             n = pop_csv_to_ris(csvs[0], READY / "google_scholar.ris")
-            log(f"  Google Scholar: {n} registros de {csvs[0].name} -> google_scholar.ris")
+            log(f"  Google Scholar: {n} records from {csvs[0].name} -> google_scholar.ris")
 
 
 def update_script_paths() -> None:
-    """Ajusta DIR/OUTPUT nos scripts movidos para apontar source/ e ready_for_analysis/."""
+    """Update DIR/OUTPUT in moved scripts to point at source/ and ready_for_analysis/."""
     mapping = {
         "wos_to_ris.py": {
             "old_dir": 'DIR = Path(__file__).resolve().parent',
@@ -385,7 +378,7 @@ def update_script_paths() -> None:
                 'DIR = ROOT / "data" / "raw" / "eric"\n'
                 'READY = ROOT / "data" / "normalized"'
             ),
-            "out_nbib": 'OUT_NBIB = READY / "eric.nbib"',
+            "out_nbib": 'OUT_NBIB = DIR / "eric_all.nbib"',
             "out_nbib_old": 'OUT_NBIB = DIR / "eric_all.nbib"',
         },
         "search_open_alex_api.py": {
@@ -405,7 +398,7 @@ def update_script_paths() -> None:
             continue
         text = path.read_text(encoding="utf-8")
         if 'data" / "raw"' in text or 'DATA / "raw"' in text or 'DATA / "source"' in text:
-            log(f"Script já atualizado: {name}")
+            log(f"Script already updated: {name}")
             continue
         text = text.replace(cfg["old_dir"], cfg["new_block"], 1)
         if "out_ris_old" in cfg:
@@ -417,19 +410,19 @@ def update_script_paths() -> None:
                 'OUTPUT_RIS = DIR / "openalex_results.ris"',
                 'OUTPUT_RIS = READY / "open_alex.ris"',
             )
-            # CSV/JSON/log continuam em source/open_alex
+            # CSV/JSON/log remain under source/open_alex
         path.write_text(text, encoding="utf-8")
-        log(f"Paths atualizados: {name}")
+        log(f"Paths updated: {name}")
 
 
 def main() -> None:
-    log("Início da reorganização data/")
+    log("Starting data/ reorganisation")
     ensure_dirs()
     move_sources()
     move_scripts()
     build_ready_files()
     update_script_paths()
-    log("Concluído.")
+    log("Done.")
     log(f"source/: {SOURCE}")
     log(f"ready_for_analysis/: {READY}")
     for f in sorted(READY.iterdir()):
