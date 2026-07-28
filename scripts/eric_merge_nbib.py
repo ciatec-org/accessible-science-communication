@@ -23,6 +23,7 @@ OUT_LOG = DIR / "eric_merge_report.log"
 
 SKIP_NBIB = {OUT_NBIB.name}
 
+# Rayyan rejeita RPRT/GEN (e tipos similares) — usar só tipos amplamente aceitos.
 PT_TO_TY = (
     ("Journal Articles", "JOUR"),
     ("Books", "BOOK"),
@@ -30,13 +31,13 @@ PT_TO_TY = (
     ("Speeches/Meeting Papers", "CONF"),
     ("Collected Works - Proceedings", "CONF"),
     ("Collected Works", "BOOK"),
-    ("Guides", "GEN"),
-    ("Tests/Questionnaires", "GEN"),
+    ("Guides", "JOUR"),
+    ("Tests/Questionnaires", "JOUR"),
     ("Information Analyses", "JOUR"),
     ("Opinion Papers", "JOUR"),
-    ("Reports", "RPRT"),
-    ("ERIC Publications", "GEN"),
-    ("Reference Materials", "GEN"),
+    ("Reports", "JOUR"),  # era RPRT; Rayyan não aceita
+    ("ERIC Publications", "JOUR"),  # era GEN
+    ("Reference Materials", "JOUR"),  # era GEN
 )
 
 
@@ -135,7 +136,7 @@ def infer_ty(pts: list[str]) -> str:
         for prefix, ty in PT_TO_TY:
             if pt.startswith(prefix) or pt == prefix:
                 return ty
-    return "GEN"
+    return "JOUR"  # fallback Rayyan-safe (não usar GEN/RPRT)
 
 
 def year_from_dp(dp: str) -> str:
