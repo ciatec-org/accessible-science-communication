@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Converte export XML do Embase (Elsevier) em um único RIS, com deduplicação."""
+"""Convert Embase (Elsevier) XML export into a single RIS file, with deduplication."""
 
 from __future__ import annotations
 
@@ -106,7 +106,7 @@ def parse_item(item: ET.Element) -> dict:
             if year:
                 break
     if not year:
-        # publicationdate/year (evitar date-delivered etc.: pegar dentro de source)
+        # publicationdate/year (avoid date-delivered etc.: take from within source)
         for el in item.iter():
             if local(el.tag) == "source":
                 for child in el.iter():
@@ -135,11 +135,11 @@ def parse_item(item: ET.Element) -> dict:
         elif surname:
             authors.append(surname)
 
-    # abstract: juntar ce:para (ignorar publishercopyright)
+    # abstract: join ce:para (ignore publishercopyright)
     abs_parts: list[str] = []
     for el in item.iter():
         if local(el.tag) == "para":
-            # texto pode estar em .text e em tails de filhos
+            # text may be in .text and in child tails
             parts = [el.text or ""]
             for child in el:
                 if child.tail:
@@ -152,8 +152,8 @@ def parse_item(item: ET.Element) -> dict:
     keywords = find_all_texts(item, "author-keyword")
     descriptors = find_all_texts(item, "mainterm")
 
-    volume = find_first_text(item, "volisspag")  # raramente útil sozinho
-    # tentar volume/issue/pages se existirem
+    volume = find_first_text(item, "volisspag")  # rarely useful on its own
+    # try volume/issue/pages if present
     vol = iss = sp = ep = ""
     for el in item.iter():
         lt = local(el.tag)
@@ -254,7 +254,7 @@ def iter_records(xml_path: Path):
     for _event, elem in ET.iterparse(xml_path, events=("end",)):
         if local(elem.tag) != "item":
             continue
-        # só itens de registro (têm bibrecord)
+        # only bibliographic record items (have bibrecord)
         if not any(local(c.tag) == "bibrecord" for c in elem):
             elem.clear()
             continue
@@ -264,16 +264,16 @@ def iter_records(xml_path: Path):
 
 def main() -> None:
     logger = Logger(OUT_LOG)
-    logger.log("Início da conversão Embase XML -> RIS")
-    logger.log(f"Pasta: {DIR}")
+    logger.log("Starting Embase XML -> RIS conversion")
+    logger.log(f"Folder: {DIR}")
 
     xml_files = sorted(DIR.glob("*.xml"))
     if not xml_files:
-        logger.log("ERRO: nenhum arquivo .xml encontrado.")
+        logger.log("ERROR: no .xml files found.")
         logger.flush()
         raise SystemExit(1)
 
-    logger.log(f"Arquivos .xml encontrados: {len(xml_files)}")
+    logger.log(f".xml files found: {len(xml_files)}")
 
     all_records: list[tuple[str, dict]] = []
     per_file: list[tuple[str, int]] = []
@@ -284,10 +284,10 @@ def main() -> None:
             all_records.append((path.name, rec))
             count += 1
         per_file.append((path.name, count))
-        logger.log(f"Lido: {path.name} -> {count} registros")
+        logger.log(f"Read: {path.name} -> {count} records")
 
     total_read = len(all_records)
-    logger.log(f"Total lido: {total_read}")
+    logger.log(f"Total read: {total_read}")
 
     seen: set[str] = set()
     unique: list[dict] = []
@@ -299,7 +299,7 @@ def main() -> None:
             no_key += 1
             unique.append(rec)
             logger.log(
-                f"AVISO: sem PUI/DOI — mantido (fonte={source}, TI={(rec.get('title') or '')[:80]})"
+                f"WARNING: no PUI/DOI — kept (source={source}, TI={(rec.get('title') or '')[:80]})"
             )
             continue
         kind, value = key
@@ -314,24 +314,24 @@ def main() -> None:
         unique.append(rec)
 
     removed = dup_pui + dup_doi
-    logger.log("--- Resumo da deduplicação ---")
-    logger.log(f"Únicos mantidos: {len(unique)}")
-    logger.log(f"Duplicados removidos: {removed} (PUI={dup_pui}, DOI={dup_doi})")
-    logger.log(f"Sem chave PUI/DOI (mantidos): {no_key}")
+    logger.log("--- Deduplication summary ---")
+    logger.log(f"Unique kept: {len(unique)}")
+    logger.log(f"Duplicates removed: {removed} (PUI={dup_pui}, DOI={dup_doi})")
+    logger.log(f"No PUI/DOI key (kept): {no_key}")
 
     ris_blocks = [to_ris(rec) for rec in unique]
     OUT_RIS.write_text("\n\n".join(ris_blocks) + "\n", encoding="utf-8")
     size_mb = OUT_RIS.stat().st_size / (1024 * 1024)
 
-    logger.log("--- Saídas ---")
-    logger.log(f"RIS gerado: {OUT_RIS.name} ({size_mb:.2f} MB)")
-    logger.log(f"Registros no RIS: {len(unique)}")
-    logger.log("Arquivos processados:")
+    logger.log("--- Outputs ---")
+    logger.log(f"RIS written: {OUT_RIS.name} ({size_mb:.2f} MB)")
+    logger.log(f"Records in RIS: {len(unique)}")
+    logger.log("Files processed:")
     for name, count in per_file:
         logger.log(f"  - {name}: {count}")
-    logger.log("Fim da conversão")
+    logger.log("Conversion finished")
     logger.flush()
-    print(f"Log salvo em: {OUT_LOG}")
+    print(f"Log saved to: {OUT_LOG}")
 
 
 if __name__ == "__main__":
