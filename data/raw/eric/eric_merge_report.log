@@ -1,55 +1,65 @@
-[2026-07-28 10:04:27] Início da unificação ERIC → RIS
-[2026-07-28 10:04:27] Pasta: D:\Ciatec\projects\PROJETO-SURDOS-REVISAO-DE-ESCOPO\scope-review-deaf-people\scope-review-deaf-people\data\raw\eric
-[2026-07-28 10:04:27] Arquivos .nbib encontrados: 21
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.58.07.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.58.36.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.58.47.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.58.53.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.59.04.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.59.12.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.59.19.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.59.26.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.59.32.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.59.38.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.59.48.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_08.59.56.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_09.00.02.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_09.00.08.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_09.00.13.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_09.00.19.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_09.00.25.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_09.00.34.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_09.00.41.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_09.00.46.nbib -> 200 registros
-[2026-07-28 10:04:27] Lido: ERIC2026-07-10_09.00.52.nbib -> 200 registros
-[2026-07-28 10:04:27] Total lido: 4200
-[2026-07-28 10:04:27] --- Resumo da deduplicação ---
-[2026-07-28 10:04:27] Únicos mantidos: 4000
-[2026-07-28 10:04:27] Duplicados removidos: 200 (OID=200, DOI=0, TI+DP=0)
-[2026-07-28 10:04:27] Sem chave (mantidos): 0
-[2026-07-28 10:04:27] --- Saídas ---
-[2026-07-28 10:04:27] NBIB intermediário: data\raw\eric\eric_all.nbib (6.23 MB)
-[2026-07-28 10:04:27] RIS Rayyan: data\normalized\eric.ris (6.31 MB, 4000 registros)
-[2026-07-28 10:04:27] Arquivos processados:
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.58.07.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.58.36.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.58.47.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.58.53.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.59.04.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.59.12.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.59.19.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.59.26.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.59.32.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.59.38.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.59.48.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_08.59.56.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_09.00.02.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_09.00.08.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_09.00.13.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_09.00.19.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_09.00.25.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_09.00.34.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_09.00.41.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_09.00.46.nbib: 200
-[2026-07-28 10:04:27]   - ERIC2026-07-10_09.00.52.nbib: 200
-[2026-07-28 10:04:27] Fim da unificação
+[2026-07-28 20:35:54] Starting ERIC → RIS merge
+[2026-07-28 20:35:54] Folder: D:\Ciatec\projects\PROJETO-SURDOS-REVISAO-DE-ESCOPO\scope-review-deaf-people\scope-review-deaf-people\data\raw\eric
+[2026-07-28 20:35:54] .nbib files found: 21
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.58.07.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.58.36.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.58.47.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.58.53.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.59.04.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.59.12.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.59.19.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.59.26.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.59.32.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.59.38.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.59.48.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_08.59.56.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_09.00.02.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_09.00.08.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_09.00.13.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_09.00.19.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_09.00.25.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_09.00.34.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_09.00.41.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_09.00.46.nbib -> 200 records
+[2026-07-28 20:35:54] Read: ERIC2026-07-10_09.00.52.nbib -> 200 records
+[2026-07-28 20:35:54] Total read: 4200
+[2026-07-28 20:35:54] --- Deduplication summary ---
+[2026-07-28 20:35:54] Unique kept: 4000
+[2026-07-28 20:35:54] Duplicates removed: 200 (OID=200, DOI=0, TI+DP=0)
+[2026-07-28 20:35:54] No key (kept): 0
+[2026-07-28 20:35:54] DROPPED (no publication year): ED001869 — ART AS A MEANS OF COMMUNICATION WITH DEAF AND APHASIC CHILDREN.
+[2026-07-28 20:35:54] DROPPED (no publication year): ED116758 — Intensive Training for Teacher Aides Working with Hearing Impaired Children.
+[2026-07-28 20:35:54] DROPPED (no publication year): ED107895 — [Secondary Career Education Activities: English.]
+[2026-07-28 20:35:54] DROPPED (no publication year): ED096787 — Hearing-Impaired Formal Inservice Program.
+[2026-07-28 20:35:54] Records without year removed: 4
+[2026-07-28 20:35:54] Records kept for export: 3996
+[2026-07-28 20:35:54] --- RIS structure (mirrors psycnet.ris) ---
+[2026-07-28 20:35:54] Tags used: {'AB': 3888, 'AU': 7707, 'DO': 862, 'EP': 2322, 'ER': 3996, 'ID': 3996, 'IS': 2211, 'JF': 2883, 'KW': 47786, 'M3': 862, 'PB': 157, 'PY': 3996, 'SN': 2131, 'SP': 2322, 'TI': 3996, 'TY': 3996, 'VL': 2412}
+[2026-07-28 20:35:54] Reference types: {'JOUR': 3690, 'BOOK': 200, 'THES': 106}
+[2026-07-28 20:35:54] Records without PY (no date in ERIC source): 0
+[2026-07-28 20:35:54] --- Outputs ---
+[2026-07-28 20:35:54] Intermediate NBIB: data\raw\eric\eric_all.nbib (6.23 MB)
+[2026-07-28 20:35:54] Rayyan RIS: data\normalized\eric.ris (5.80 MB, 3996 records)
+[2026-07-28 20:35:54] Files processed:
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.58.07.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.58.36.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.58.47.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.58.53.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.59.04.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.59.12.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.59.19.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.59.26.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.59.32.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.59.38.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.59.48.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_08.59.56.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_09.00.02.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_09.00.08.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_09.00.13.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_09.00.19.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_09.00.25.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_09.00.34.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_09.00.41.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_09.00.46.nbib: 200
+[2026-07-28 20:35:54]   - ERIC2026-07-10_09.00.52.nbib: 200
+[2026-07-28 20:35:54] Merge finished
